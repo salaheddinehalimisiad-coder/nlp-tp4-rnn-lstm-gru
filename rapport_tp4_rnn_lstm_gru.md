@@ -1,6 +1,6 @@
 # Rapport TP4 : Comparaison de RNN, LSTM et GRU pour la classification de sentiment (IMDB)
 
-**Auteur :** Halimi Mohamed Salah Eddine  
+Halimi Mohamed Salah Eddine  
 **Environnement d'exécution :** Google Colab, GPU NVIDIA Tesla T4 (`cuda`), PyTorch  
 **Code source :** [tp4_rnn_lstm_gru.ipynb](file:///D:/TPs/NLP/TP4/tp4_rnn_lstm_gru.ipynb)
 
