@@ -1,5 +1,6 @@
 # Rapport TP4 : Comparaison de RNN, LSTM et GRU pour la classification de sentiment (IMDB)
 
+**Auteur :** Halimi Mohamed Salah Eddine  
 **Environnement d'exécution :** Google Colab, GPU NVIDIA Tesla T4 (`cuda`), PyTorch  
 **Code source :** [tp4_rnn_lstm_gru.ipynb](file:///D:/TPs/NLP/TP4/tp4_rnn_lstm_gru.ipynb)
 
@@ -32,6 +33,7 @@ Afin de garantir une comparaison équitable entre les trois architectures récur
 
 ### 1.3 Validation des cellules *from scratch*
 Avant d'utiliser les couches natives PyTorch (`nn.RNN`, `nn.LSTM`, `nn.GRU` avec `pack_padded_sequence`), les cellules implémentées à la main ont été vérifiées par copie des poids sur un batch aléatoire :
+
 * **RNNCellScratch vs `nn.RNN` :** écart maximal absolu = `0.00e+00` (< $10^{-5}$, validé).
 * **LSTMCellScratch vs `nn.LSTM` :** écart maximal absolu = `8.94e-08` (< $10^{-5}$, validé après réordonnancement des portes `(i, f, o, g)` vers `(i, f, g, o)`).
 * **GRUCellScratch vs `nn.GRU` :** écart observé = `6.68e-01` dû à une différence de convention sur la porte de mise à jour $z_t$ entre l'équation classique du sujet $h_t = (1 - z_t) h_{t-1} + z_t n_t$ et la convention interne de PyTorch `nn.GRU` $h_t = (1 - z_t) n_t + z_t h_{t-1}$ (le rôle de $z_t$ et $1 - z_t$ étant inversé).
@@ -98,8 +100,8 @@ Avant d'utiliser les couches natives PyTorch (`nn.RNN`, `nn.LSTM`, `nn.GRU` avec
 
 5. **Citer une limite de notre protocole expérimental.**  
    Notre protocole présente plusieurs limites, notamment :
-   * **Absence de réglage d'hyperparamètres par modèle et entraînement court (8 époques sans régularisation/dropout) :** les trois architectures utilisent exactement le même `lr = 1e-3` et aucune couche de `Dropout`, ce qui pénalise par exemple les modèles bidirectionnels (qui surapprennent légèrement plus vite sur 8 époques : `84,71 %` vs `85,50 %` pour le GRU) et avantage potentiellement l'architecture la plus adaptée par défaut à ce learning rate.
-   * **Jeu de données unique et troncature à 256 tokens :** 34,0 % des critiques IMDB dépassent 256 tokens et sont tronquées, ce qui peut masquer des nuances ou un verdict exprimé en fin de critique.
+   - **Absence de réglage d'hyperparamètres par modèle et entraînement court (8 époques sans régularisation/dropout) :** les trois architectures utilisent exactement le même `lr = 1e-3` et aucune couche de `Dropout`, ce qui pénalise par exemple les modèles bidirectionnels (qui surapprennent légèrement plus vite sur 8 époques : `84,71 %` vs `85,50 %` pour le GRU) et avantage potentiellement l'architecture la plus adaptée par défaut à ce learning rate.
+   - **Jeu de données unique et troncature à 256 tokens :** 34,0 % des critiques IMDB dépassent 256 tokens et sont tronquées, ce qui peut masquer des nuances ou un verdict exprimé en fin de critique.
 
 ---
 
